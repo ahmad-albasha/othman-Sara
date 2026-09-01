@@ -765,11 +765,51 @@ function initTransfer(){
 /* ============ music ============ */
 const musicBtn = document.getElementById('music-toggle');
 const audio = document.getElementById('bg-audio');
-if(WEDDING.music.src){ audio.src = WEDDING.music.src; }
-musicBtn.addEventListener('click', ()=>{
-  if(!audio.src){ musicBtn.classList.toggle('playing'); return; }
-  if(audio.paused){ audio.play().catch(()=>{}); musicBtn.classList.add('playing'); }
-  else{ audio.pause(); musicBtn.classList.remove('playing'); }
+
+if (WEDDING.music.src) {
+  audio.src = WEDDING.music.src;
+
+  // محاولة التشغيل التلقائي فور تحميل الصفحة
+  const tryAutoplay = () => {
+    audio.play()
+      .then(() => {
+        musicBtn.classList.add('playing');
+      })
+      .catch(() => {
+        // المتصفح رفض التشغيل التلقائي، رح تشتغل مع أول تفاعل
+        musicBtn.classList.remove('playing');
+      });
+  };
+
+  tryAutoplay();
+
+  // fallback: إذا انرفض التشغيل التلقائي، شغّلها مع أول لمسة/كليك بأي مكان بالصفحة
+  const unlockAudio = () => {
+    if (audio.paused) {
+      audio.play()
+        .then(() => musicBtn.classList.add('playing'))
+        .catch(() => {});
+    }
+    document.removeEventListener('click', unlockAudio);
+    document.removeEventListener('touchstart', unlockAudio);
+  };
+  document.addEventListener('click', unlockAudio, { once: true });
+  document.addEventListener('touchstart', unlockAudio, { once: true });
+}
+
+musicBtn.addEventListener('click', (e) => {
+  e.stopPropagation(); // منشان ما يتعارض مع unlockAudio لفوق
+  if (!audio.src) {
+    musicBtn.classList.toggle('playing');
+    return;
+  }
+  if (audio.paused) {
+    audio.play().catch(() => {});
+    musicBtn.classList.add('playing');
+  } else {
+    audio.pause();
+    musicBtn.classList.remove('playing');
+  }
 });
 
 })();
