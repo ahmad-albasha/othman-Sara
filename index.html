@@ -7,23 +7,20 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --cream: #efe6d5;
   --cream-deep: #e9dfc9;
   --paper: #f4ede0;
   --emerald: #04322f;
   --emerald-soft: #2c433f;
   --bronze: #8a6a2e;
-  --bronze-bright: #b3924f;
   --line: rgba(4,50,47,.22);
   --line-soft: rgba(4,50,47,.12);
 
   --f-thuluth: 'Aref Ruqaa', serif;
   --f-naskh: 'Noto Naskh Arabic', serif;
-  --f-script: 'Tangerine', cursive;
   --f-serif: 'Cormorant Garamond', serif;
 
   --ease-lux: cubic-bezier(.19,1,.22,1);
@@ -233,12 +230,14 @@ a{color:inherit;text-decoration:none;}
 .cd-label{ font-family:var(--f-serif); font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--emerald-soft); margin-top:6px; }
 .celebration-msg{ font-family:var(--f-thuluth); font-size:clamp(30px,5vw,52px); color:var(--emerald); margin-top:36px; }
 
-/* ============ venue ============ */
-.venue-card{ max-width:600px; margin:20px auto 0; border:1px solid var(--line); padding:30px 26px; background:rgba(255,253,247,.45); }
-.map-frame{ width:100%; aspect-ratio:16/9; border:1px solid var(--line); margin:20px 0; overflow:hidden; position:relative; background:var(--cream-deep); display:flex; align-items:center; justify-content:center; }
-.map-frame iframe{ width:100%; height:100%; border:0; }
+/* ============ location ============ */
+.venue-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(18px,2.6vw,30px); width:100%; margin:24px auto 0; }
+.venue-card{ display:flex; flex-direction:column; border:1px solid var(--line); border-radius:3px; padding:24px 20px 22px; background:rgba(255,253,247,.45); }
+.venue-name{ font-family:var(--f-thuluth); font-size:clamp(18px,2.3vw,24px); color:var(--emerald); line-height:1.5; }
+.map-frame{ width:100%; aspect-ratio:4/3; border:1px solid var(--line); border-radius:3px; margin:16px 0 20px; overflow:hidden; position:relative; background:var(--cream-deep); display:flex; align-items:center; justify-content:center; box-shadow:0 16px 38px rgba(60,40,10,.16); }
+.map-frame iframe{ width:100%; height:100%; border:0; display:block; }
 .map-placeholder{ font-family:var(--f-serif); color:rgba(138,106,46,.6); font-size:12px; letter-spacing:2px; text-align:center; padding:20px; }
-.directions-btn{ display:inline-block; margin-top:8px; padding:12px 32px; border:1px solid var(--bronze); font-family:var(--f-serif); letter-spacing:3px; font-size:11px; text-transform:uppercase; color:var(--bronze); transition:.4s; }
+.directions-btn{ display:inline-block; align-self:center; margin-top:auto; padding:12px 32px; border:1px solid var(--bronze); font-family:var(--f-serif); letter-spacing:3px; font-size:11px; text-transform:uppercase; color:var(--bronze); transition:.4s; }
 .directions-btn:hover{ background:var(--bronze); color:var(--paper); }
 
 /* ============ rsvp ============ */
@@ -258,7 +257,8 @@ a{color:inherit;text-decoration:none;}
 #rsvp-confirm p{ font-family:var(--f-thuluth); font-size:26px; color:var(--emerald); }
 
 /* ============ transfer ============ */
-.transfer-note{ font-family:var(--f-naskh); font-size:clamp(15px,1.9vw,18px); color:var(--emerald-soft); max-width:520px; margin:0 auto 30px; line-height:2; opacity:0; }
+.transfer-note{ font-family:var(--f-naskh); font-size:clamp(15px,1.9vw,18px); color:var(--emerald-soft); max-width:520px; margin:0 auto 22px; line-height:2; opacity:0; }
+.transfer-logo{ width:clamp(96px,15vw,120px); height:auto; margin:0 auto 26px; border-radius:16px; box-shadow:0 14px 32px rgba(60,40,10,.2); opacity:0; }
 .transfer-box{ max-width:380px; margin:0 auto; border:1px solid var(--bronze); padding:34px 26px; background:rgba(255,253,247,.5); opacity:0; }
 .transfer-label{ font-family:var(--f-serif); font-size:11px; letter-spacing:4px; text-transform:uppercase; color:var(--bronze); margin-bottom:14px; }
 .transfer-number{ font-family:var(--f-serif); font-size:clamp(34px,5vw,48px); letter-spacing:3px; color:var(--emerald); direction:ltr; font-variant-numeric:tabular-nums; margin-bottom:22px; }
@@ -276,8 +276,14 @@ a{color:inherit;text-decoration:none;}
   .gallery-wrap{ grid-template-columns:repeat(2,1fr); }
   .g-item.tall{ grid-row:span 1; }
   .details-grid{ gap:28px; }
-  #nav-dots{ left:10px; gap:11px; }
+  .venue-grid{ grid-template-columns:1fr; gap:26px; }
+  .map-frame{ aspect-ratio:16/11; }
+  .countdown{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; max-width:300px; margin-inline:auto; }
+  .cd-unit{ min-width:0; }
+  #nav-dots{ left:6px; gap:11px; }
   .nav-dot .num{ display:none; }
+  .nav-dot .bar{ width:11px; }
+  .nav-dot.active .bar{ width:20px; }
   #cursor-dot,#cursor-ring{ display:none; }
   .couple-names-ar{ gap:14px; }
   .couple-titles{ gap:34px; }
@@ -348,7 +354,10 @@ const WEDDING = {
     // introImage: put a path here (e.g. "assets/invitation-card.jpg") to show YOUR OWN designed
     // image instead of the auto-built text block above (monogram/fathers line/names/greeting).
     // Leave empty ("") to keep the animated text version built from the fields above.
-    introImage: "othman_Artboard3.jpg", // your own designed card — clear this string ("") to switch back to the animated text version
+    // نسخة WebP محسّنة للويب (1600x2134, ~310KB) — الأصل othman_Artboard3.jpg (4500x6001, ~4.8MB) محفوظ كنسخة أصلية
+    introImage: "othman-artboard3.webp", // your own designed card — clear this string ("") to switch back to the animated text version
+    introImageW: 1600,
+    introImageH: 2134,
     photo: "" // e.g. "assets/couple.jpg" — leave empty to keep the elegant placeholder frame
   },
 
@@ -367,18 +376,27 @@ const WEDDING = {
     { label: "الوقت", value: "سيتم التأكيد" }
   ],
 
-  venue: {
-    name: "اسم المكان سيتم إضافته",
-    address: "العنوان سيتم إضافته",
-    mapEmbedUrl: "",
-    directionsUrl: ""
-  },
+  // الموقعان — كل عنصر يُعرض كبطاقة فيها العنوان ثم الخريطة ثم زر الاتجاهات
+  locations: [
+    {
+      titleAr: "منزل آل العريس",
+      mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3316.457537852942!2d35.9004668757046!3d33.77468107326265!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzPCsDQ2JzI4LjkiTiAzNcKwNTQnMTEuMCJF!5e0!3m2!1sen!2slb!4v1789163474127!5m2!1sen!2slb",
+      directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=33.774694,35.903056"
+    },
+    {
+      titleAr: "منزل آل العروس",
+      mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3316.7121076428357!2d35.89654157570434!3d33.768104573265305!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzPCsDQ2JzA1LjIiTiAzNcKwNTMnNTYuOCJF!5e0!3m2!1sen!2slb!4v1789163641446!5m2!1sen!2slb",
+      directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=33.768111,35.898556"
+    }
+  ],
 
   transfer: {
     headingAr: "لمسة محبة",
     noteAr: "لمن أحب مشاركتنا فرحتنا بهدية، يسعدنا استقبالها عبر التحويل على الرقم التالي",
     labelAr: "رقم التحويل",
-    number: "76713720"
+    number: "76713720",
+    logo: "wish.png",
+    logoAlt: "Whish Money"
   },
 
   music: { src: "atlasaudio-love-song-589989.mp3" },
@@ -459,6 +477,7 @@ function enterInvitation(){
   app.classList.add('visible');
   buildPages();
   playCurrentPageIntro();
+  startMusic(); // بعد ما تفتح الدعوة — وبنفس ضغطة المستخدم حتى يسمح المتصفح بالصوت
 }
 
 /* ============ page templates ============ */
@@ -482,7 +501,7 @@ function pageIntro(){
   if(c.introImage){
     return `<div class="page-inner">
       <div class="intro-card-img" data-reveal-photo>
-        <img src="${c.introImage}" alt="${c.groomAr} &amp; ${c.brideAr}">
+        <img src="${c.introImage}" alt="${c.groomAr} &amp; ${c.brideAr}"${c.introImageW?` width="${c.introImageW}" height="${c.introImageH}"`:``} decoding="async">
       </div>
     </div>`;
   }
@@ -523,20 +542,23 @@ function pageDetails(){
   </div>`;
 }
 
-function pageVenue(){
-  const v = WEDDING.venue;
-  const mapInner = v.mapEmbedUrl
-    ? `<iframe src="${v.mapEmbedUrl}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`
-    : `<div class="map-placeholder">سيتم إضافة الخريطة عند توفر رابط الموقع</div>`;
-  return `<div class="page-inner">
-    <div class="eyebrow">Venue</div>
-    <div class="section-heading-ar" style="margin-bottom:6px;">المكان</div>
-    <div class="venue-card">
-      <div style="font-family:var(--f-naskh);font-size:19px;color:var(--emerald);font-weight:600;">${v.name}</div>
-      <div style="font-family:var(--f-naskh);color:var(--emerald-soft);margin-top:6px;">${v.address}</div>
+function pageLocation(){
+  const cards = WEDDING.locations.map(loc=>{
+    const mapInner = loc.mapEmbedUrl
+      ? `<iframe src="${loc.mapEmbedUrl}" title="خريطة ${loc.titleAr}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+      : `<div class="map-placeholder">سيتم إضافة الخريطة عند توفر رابط الموقع</div>`;
+    return `<div class="venue-card">
+      <div class="venue-name">${loc.titleAr}</div>
       <div class="map-frame">${mapInner}</div>
-      ${v.directionsUrl ? `<a class="directions-btn" href="${v.directionsUrl}" target="_blank" rel="noopener">الاتجاهات</a>` : `<span class="directions-btn" style="opacity:.4;pointer-events:none;">الاتجاهات</span>`}
-    </div>
+      ${loc.directionsUrl
+        ? `<a class="directions-btn" href="${loc.directionsUrl}" target="_blank" rel="noopener">الاتجاهات</a>`
+        : `<span class="directions-btn" style="opacity:.4;pointer-events:none;">الاتجاهات</span>`}
+    </div>`;
+  }).join('');
+  return `<div class="page-inner">
+    <div class="eyebrow">Location</div>
+    <div class="section-heading-ar">الموقع</div>
+    <div class="venue-grid">${cards}</div>
   </div>`;
 }
 
@@ -546,6 +568,7 @@ function pageTransfer(){
     <div class="eyebrow">A Gift</div>
     <div class="section-heading-ar" style="margin-bottom:14px;">${t.headingAr}</div>
     <p class="transfer-note" data-reveal-text>${t.noteAr}</p>
+    ${t.logo ? `<img class="transfer-logo" data-reveal-text src="${t.logo}" alt="${t.logoAlt||''}" width="226" height="223" loading="lazy" decoding="async">` : ``}
     <div class="transfer-box" data-reveal-text>
       <div class="transfer-label">${t.labelAr}</div>
       <div class="transfer-number" id="transfer-number">${t.number}</div>
@@ -568,7 +591,7 @@ const PAGES = [
   {id:'bismillah', render:pageBismillah},
   {id:'intro', render:pageIntro},
   {id:'details', render:pageDetails},
-  {id:'venue', render:pageVenue},
+  {id:'location', render:pageLocation},
   {id:'transfer', render:pageTransfer},
   {id:'final', render:pageFinal},
 ];
@@ -704,8 +727,9 @@ function playCurrentPageIntro(){
     gsap.fromTo(el, {opacity:0, y:14}, {opacity:1, y:0, duration:.8, ease:'power2.out', delay:.55+i*.1});
   });
 
-  const vcard = page.querySelector('.venue-card');
-  if(vcard){ gsap.fromTo(vcard, {opacity:0, y:22}, {opacity:1, y:0, duration:1, ease:'power2.out', delay:.15}); }
+  page.querySelectorAll('.venue-card').forEach((el,i)=>{
+    gsap.fromTo(el, {opacity:0, y:22}, {opacity:1, y:0, duration:1, ease:'power2.out', delay:.15+i*.15});
+  });
 
   const rform = page.querySelector('.rsvp-form');
   if(rform){ gsap.fromTo(rform, {opacity:0, y:18}, {opacity:1, y:0, duration:1, ease:'power2.out', delay:.15}); }
@@ -725,6 +749,7 @@ function initCountdown(){
   const wrap = document.getElementById('countdown');
   if(!wrap) return;
   const target = new Date(WEDDING.weddingDateTimeISO);
+  let timer;
   function render(){
     const now = new Date();
     let diff = target - now;
@@ -737,11 +762,11 @@ function initCountdown(){
     const h = Math.floor(diff/3600000); diff-=h*3600000;
     const m = Math.floor(diff/60000); diff-=m*60000;
     const s = Math.floor(diff/1000);
-    const units=[['أيام',d],['ساعات',h],['دقائق',m],['ثواني',s]];
+    const units=[['ثواني',s],['دقائق',m],['ساعات',h],['أيام',d]];
     wrap.innerHTML = units.map(([lbl,val])=>`<div class="cd-unit"><div class="cd-num">${String(val).padStart(2,'0')}</div><div class="cd-label">${lbl}</div></div>`).join('');
   }
   render();
-  const timer = setInterval(render, 1000);
+  timer = setInterval(render, 1000);
 }
 
 /* ============ transfer (copy number) ============ */
@@ -763,50 +788,53 @@ function initTransfer(){
 }
 
 /* ============ music ============ */
+/* الملف الصوتي ما بينحمّل أبداً عند فتح الصفحة: لا src ولا play() إلا بعد ما يضغط
+   المستخدم "فتح الدعوة" — هيك الصفحة تفتح خفيفة، وبنفس الوقت الضغطة نفسها هي
+   الـ user gesture يلي بيطلبها iOS/Android للسماح بتشغيل الصوت. */
 const musicBtn = document.getElementById('music-toggle');
 const audio = document.getElementById('bg-audio');
+let audioArmed = false;   // هل انربط الـ src (أول طلب شبكة للأغنية)؟
+let userPaused = false;   // المستخدم أوقف الموسيقى بإرادته — ما منرجع نشغّلها لحاله
 
-if (WEDDING.music.src) {
-  audio.src = WEDDING.music.src;
+function armAudio(){
+  if(audioArmed || !WEDDING.music.src) return;
+  audio.src = WEDDING.music.src;   // أول (وآخر) طلب تحميل للملف الصوتي بيصير هون
+  audioArmed = true;
+}
 
-  // محاولة التشغيل التلقائي فور تحميل الصفحة
-  const tryAutoplay = () => {
-    audio.play()
-      .then(() => {
-        musicBtn.classList.add('playing');
-      })
-      .catch(() => {
-        // المتصفح رفض التشغيل التلقائي، رح تشتغل مع أول تفاعل
-        musicBtn.classList.remove('playing');
-      });
-  };
+// بتنستدعى من ضغطة "فتح الدعوة" — أي جوّا الـ user gesture
+function startMusic(){
+  if(!WEDDING.music.src || userPaused) return;
+  armAudio();
+  audio.play()
+    .then(()=> musicBtn.classList.add('playing'))
+    .catch(()=>{
+      // نادراً ما بيصير، بس إذا رفض المتصفح منجرّب مع أول تفاعل تاني
+      musicBtn.classList.remove('playing');
+      document.addEventListener('click', retryUnlock);
+      document.addEventListener('touchstart', retryUnlock);
+    });
+}
 
-  tryAutoplay();
-
-  // fallback: إذا انرفض التشغيل التلقائي، شغّلها مع أول لمسة/كليك بأي مكان بالصفحة
-  const unlockAudio = () => {
-    if (audio.paused) {
-      audio.play()
-        .then(() => musicBtn.classList.add('playing'))
-        .catch(() => {});
-    }
-    document.removeEventListener('click', unlockAudio);
-    document.removeEventListener('touchstart', unlockAudio);
-  };
-  document.addEventListener('click', unlockAudio, { once: true });
-  document.addEventListener('touchstart', unlockAudio, { once: true });
+function retryUnlock(){
+  document.removeEventListener('click', retryUnlock);
+  document.removeEventListener('touchstart', retryUnlock);
+  if(userPaused || !audio.paused) return;
+  audio.play().then(()=> musicBtn.classList.add('playing')).catch(()=>{});
 }
 
 musicBtn.addEventListener('click', (e) => {
-  e.stopPropagation(); // منشان ما يتعارض مع unlockAudio لفوق
-  if (!audio.src) {
+  e.stopPropagation();
+  if (!WEDDING.music.src) {
     musicBtn.classList.toggle('playing');
     return;
   }
   if (audio.paused) {
-    audio.play().catch(() => {});
-    musicBtn.classList.add('playing');
+    userPaused = false;
+    armAudio();
+    audio.play().then(()=> musicBtn.classList.add('playing')).catch(()=>{});
   } else {
+    userPaused = true;
     audio.pause();
     musicBtn.classList.remove('playing');
   }
